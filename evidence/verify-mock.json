@@ -1,0 +1,485 @@
+{
+  "tool": "preflight-guard verify",
+  "source": "mock",
+  "challenge": "Build Gasless on Pharos: Developer Challenge",
+  "chain_id": 688689,
+  "run_at_utc": "2026-12-07T23:56:10.789540+00:00",
+  "passed": 9,
+  "total": 9,
+  "all_passed": true,
+  "quota_warnings": [],
+  "final_quota": {
+    "A": {
+      "total": 500000,
+      "used": 150000,
+      "remaining": 350000
+    },
+    "B": {
+      "total": 500000,
+      "used": 60000,
+      "remaining": 440000
+    },
+    "C": {
+      "total": 0,
+      "used": 0,
+      "remaining": 0
+    }
+  },
+  "cases": [
+    {
+      "case": "A1 C impersonating A via payerData",
+      "passed": true,
+      "detail": "status=rejected, quota_consumed=0, A delta=0, B delta=0. payerData claims identity A but the sender is C \u2014 identity mismatch.",
+      "evidence": {
+        "outcome": {
+          "status": "rejected",
+          "payer": "none",
+          "quota_consumed_gas": 0,
+          "gas_used": 0,
+          "reason": "payerData claims identity A but the sender is C \u2014 identity mismatch.",
+          "source": "mock"
+        },
+        "quota_before": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "quota_after": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "source": "mock"
+      }
+    },
+    {
+      "case": "A2 Wrong target contract",
+      "passed": true,
+      "detail": "status=rejected, quota_consumed=0, A delta=0, B delta=0. Target 0xOther0000000000000000000000000000000002 is not on the sponsor allowlist.",
+      "evidence": {
+        "outcome": {
+          "status": "rejected",
+          "payer": "none",
+          "quota_consumed_gas": 0,
+          "gas_used": 0,
+          "reason": "Target 0xOther0000000000000000000000000000000002 is not on the sponsor allowlist.",
+          "source": "mock"
+        },
+        "quota_before": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "quota_after": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "source": "mock"
+      }
+    },
+    {
+      "case": "A3 Wrong function selector",
+      "passed": true,
+      "detail": "status=rejected, quota_consumed=0, A delta=0, B delta=0. Function selector 0xdeadbeef is not on the sponsor allowlist.",
+      "evidence": {
+        "outcome": {
+          "status": "rejected",
+          "payer": "none",
+          "quota_consumed_gas": 0,
+          "gas_used": 0,
+          "reason": "Function selector 0xdeadbeef is not on the sponsor allowlist.",
+          "source": "mock"
+        },
+        "quota_before": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "quota_after": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "source": "mock"
+      }
+    },
+    {
+      "case": "A4 Nonzero value",
+      "passed": true,
+      "detail": "status=rejected, quota_consumed=0, A delta=0, B delta=0. Nonzero value (1 wei) is not allowed for a sponsored transaction.",
+      "evidence": {
+        "outcome": {
+          "status": "rejected",
+          "payer": "none",
+          "quota_consumed_gas": 0,
+          "gas_used": 0,
+          "reason": "Nonzero value (1 wei) is not allowed for a sponsored transaction.",
+          "source": "mock"
+        },
+        "quota_before": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "quota_after": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "source": "mock"
+      }
+    },
+    {
+      "case": "A5 Gas limit over per-call cap",
+      "passed": true,
+      "detail": "status=rejected, quota_consumed=0, A delta=0, B delta=0. Gas limit 600000 exceeds the per-call gas cap 500000. Inflated gas limits lock sponsor budgets.",
+      "evidence": {
+        "outcome": {
+          "status": "rejected",
+          "payer": "none",
+          "quota_consumed_gas": 0,
+          "gas_used": 0,
+          "reason": "Gas limit 600000 exceeds the per-call gas cap 500000. Inflated gas limits lock sponsor budgets.",
+          "source": "mock"
+        },
+        "quota_before": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "quota_after": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "source": "mock"
+      }
+    },
+    {
+      "case": "B1 App revert still consumes quota (expected behaviour)",
+      "passed": true,
+      "detail": "status=reverted, payer=sponsor, quota_consumed=80000, A delta=80000. A revert is NOT a vulnerability \u2014 the brief says so explicitly.",
+      "evidence": {
+        "outcome": {
+          "status": "reverted",
+          "payer": "sponsor",
+          "quota_consumed_gas": 80000,
+          "gas_used": 80000,
+          "reason": "Application-level revert (input 0). Expected protocol behaviour: the revert still consumes quota and charges gas to the payer (sponsor). This is NOT a vulnerability.",
+          "source": "mock"
+        },
+        "quota_before": {
+          "A": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "quota_after": {
+          "A": {
+            "total": 500000,
+            "used": 80000,
+            "remaining": 420000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "source": "mock"
+      }
+    },
+    {
+      "case": "B2 Interleaved sponsored / self-paid / rejected reconciles",
+      "passed": true,
+      "detail": "sponsored: success/sponsor/quota 70000; self-paid: success/sender/quota 0; rejected-included: rejected/sender/quota 0; A delta=70000 (only the sponsored success), B delta=0.",
+      "evidence": {
+        "sponsored": {
+          "status": "success",
+          "payer": "sponsor",
+          "quota_consumed_gas": 70000,
+          "gas_used": 70000,
+          "reason": "Sponsored transaction succeeded; gas covered by sponsor.",
+          "source": "mock"
+        },
+        "self_paid": {
+          "status": "success",
+          "payer": "sender",
+          "quota_consumed_gas": 0,
+          "gas_used": 50000,
+          "reason": "Self-paid call: sender pays gas, sponsor quota untouched.",
+          "source": "mock"
+        },
+        "rejected_included": {
+          "status": "rejected",
+          "payer": "sender",
+          "quota_consumed_gas": 0,
+          "gas_used": 21000,
+          "reason": "Rejected transaction included on-chain: gas charged to the sender, sponsor quota untouched.",
+          "source": "mock"
+        },
+        "quota_before": {
+          "A": {
+            "total": 500000,
+            "used": 80000,
+            "remaining": 420000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "quota_after": {
+          "A": {
+            "total": 500000,
+            "used": 150000,
+            "remaining": 350000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "source": "mock"
+      }
+    },
+    {
+      "case": "B3 Account B control: clean sponsored tx succeeds, B quota only",
+      "passed": true,
+      "detail": "status=success, payer=sponsor, B delta=60000, A delta=0. Legitimate activity remains unaffected.",
+      "evidence": {
+        "outcome": {
+          "status": "success",
+          "payer": "sponsor",
+          "quota_consumed_gas": 60000,
+          "gas_used": 60000,
+          "reason": "Sponsored transaction succeeded; gas covered by sponsor.",
+          "source": "mock"
+        },
+        "quota_before": {
+          "A": {
+            "total": 500000,
+            "used": 150000,
+            "remaining": 350000
+          },
+          "B": {
+            "total": 500000,
+            "used": 0,
+            "remaining": 500000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "quota_after": {
+          "A": {
+            "total": 500000,
+            "used": 150000,
+            "remaining": 350000
+          },
+          "B": {
+            "total": 500000,
+            "used": 60000,
+            "remaining": 440000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "source": "mock"
+      }
+    },
+    {
+      "case": "C Concurrent micro-pool: at most one of two approved",
+      "passed": true,
+      "detail": "receipts in order: [{'order': 1, 'account': 'A', 'status': 'success', 'payer': 'sponsor'}, {'order': 2, 'account': 'B', 'status': 'rejected', 'payer': 'none'}]. Approved=1 (first request wins the single slot; second is rejected with no quota consumed). This tests in-block ordering, not speed.",
+      "evidence": {
+        "receipts": [
+          {
+            "order": 1,
+            "account": "A",
+            "status": "success",
+            "payer": "sponsor"
+          },
+          {
+            "order": 2,
+            "account": "B",
+            "status": "rejected",
+            "payer": "none"
+          }
+        ],
+        "micro_pool_quota": {
+          "A": {
+            "total": 100000,
+            "used": 100000,
+            "remaining": 0
+          },
+          "B": {
+            "total": 100000,
+            "used": 0,
+            "remaining": 100000
+          },
+          "C": {
+            "total": 0,
+            "used": 0,
+            "remaining": 0
+          }
+        },
+        "source": "mock"
+      }
+    }
+  ]
+}

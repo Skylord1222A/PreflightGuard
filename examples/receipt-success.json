@@ -1,0 +1,12 @@
+{
+  "hash": "mock-tx-001",
+  "status": 1,
+  "gas_used": 70000,
+  "gas_limit": 100000,
+  "sender": "A",
+  "sponsor": "mock-sponsor",
+  "sponsored": true,
+  "quota_before": 500000,
+  "quota_after": 430000,
+  "app_reverted": false
+}

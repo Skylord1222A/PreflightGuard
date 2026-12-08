@@ -1,0 +1,21 @@
+# Secrets — never commit these
+.env
+.env.*
+*.pem
+*.key
+*secret*
+credentials*.json
+
+# Live ABI / account files supplied after registration (keep local)
+willpay-abi.json
+accounts.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Evidence is generated; keep the committed mock evidence, ignore live
+# runs with real hashes only if you prefer — live evidence is committed
+# deliberately for the submission, so this does NOT ignore evidence/.

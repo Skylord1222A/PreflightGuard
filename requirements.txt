@@ -1,0 +1,2 @@
+# Preflight Guard uses Python 3 standard library only.
+# No dependencies to install. Python 3.10+ recommended.
