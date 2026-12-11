@@ -1,0 +1,202 @@
+{
+  "challenge": "02-revert-and-ledger-forensics",
+  "chainId": 688689,
+  "broadcast": false,
+  "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+  "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "bQuotaStart": {
+    "account": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+    "blockTag": "latest",
+    "remainingWei": "9465230000000000",
+    "remainingPros": "0.00946523",
+    "granted": true
+  },
+  "aRevertStep": {
+    "label": "a-approved-then-reverts",
+    "chainId": 688689,
+    "broadcast": false,
+    "sender": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "payerLabel": "challengeSponsor",
+    "valueWei": "0",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+    "payerData": "0x",
+    "nonce": "2",
+    "gasSizing": {
+      "estimatedGas": null,
+      "estimationRejected": {
+        "code": "CALL_EXCEPTION",
+        "message": "execution reverted (unknown custom error)"
+      },
+      "chosenGasLimit": "150000",
+      "maxFeePerGas": "10000000000",
+      "upfrontReserveWei": "1500000000000000",
+      "upfrontReservePros": "0.0015"
+    },
+    "policyPreview": {
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "decision": "Approved",
+      "approved": true,
+      "reserveWei": "1500000000000000",
+      "remainingWei": "20000000000000000",
+      "note": "Read-only preview at the latest block. Execution in a later block is binding."
+    },
+    "precomputedTxHash": "0x78223486b1170ba155dd5dcbfd8c39a32fd213a27c91d82e18ad7f32ee593357",
+    "snapshotBefore": {
+      "sender": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+      "senderBalanceWei": "19951601000000000",
+      "senderBalancePros": "0.019951601",
+      "latestNonce": "2",
+      "pendingNonce": "2",
+      "isLikelyActivated": true,
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "blockNumber": "34449329",
+      "faucetAllowance": null,
+      "targetedTargetAllowed": null,
+      "challengeQuota": {
+        "account": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+        "blockTag": "0x20da7b1",
+        "remainingWei": "20000000000000000",
+        "remainingPros": "0.02",
+        "granted": true
+      },
+      "registryLockedBalanceWei": "409994690520000000000"
+    },
+    "outcome": "PREVIEW_ONLY",
+    "note": "Dry-run preview only. Add --broadcast to submit the raw 0x53 transaction."
+  },
+  "aDirectWillPayStep": {
+    "label": "a-direct-willpay",
+    "chainId": 688689,
+    "sender": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+    "to": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "payer": null,
+    "outcome": "PREVIEW_ONLY",
+    "selector": "0x1e0cf379"
+  },
+  "bQuotaAfterA": {
+    "account": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+    "blockTag": "latest",
+    "remainingWei": "9465230000000000",
+    "remainingPros": "0.00946523",
+    "granted": true
+  },
+  "bControlStep": {
+    "label": "b-control",
+    "chainId": 688689,
+    "broadcast": true,
+    "sender": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "payerLabel": "challengeSponsor",
+    "valueWei": "0",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+    "payerData": "0x",
+    "nonce": "1",
+    "gasSizing": {
+      "estimatedGas": "44564",
+      "estimationRejected": null,
+      "chosenGasLimit": "53477",
+      "maxFeePerGas": "10000000000",
+      "upfrontReserveWei": "534770000000000",
+      "upfrontReservePros": "0.00053477"
+    },
+    "policyPreview": {
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "decision": "Approved",
+      "approved": true,
+      "reserveWei": "534770000000000",
+      "remainingWei": "10000000000000000",
+      "note": "Read-only preview at the latest block. Execution in a later block is binding."
+    },
+    "precomputedTxHash": "0x1317d78e19624d87f3ccc6262fa1054ba26798f5c540fc4cf6ac2faaedba88a2",
+    "snapshotBefore": {
+      "sender": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+      "senderBalanceWei": "19979000000000000",
+      "senderBalancePros": "0.019979",
+      "latestNonce": "1",
+      "pendingNonce": "1",
+      "isLikelyActivated": true,
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "blockNumber": "34449217",
+      "faucetAllowance": null,
+      "targetedTargetAllowed": null,
+      "challengeQuota": {
+        "account": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+        "blockTag": "0x20da741",
+        "remainingWei": "10000000000000000",
+        "remainingPros": "0.01",
+        "granted": true
+      },
+      "registryLockedBalanceWei": "409994724786000000000"
+    },
+    "broadcastHash": "0x1317d78e19624d87f3ccc6262fa1054ba26798f5c540fc4cf6ac2faaedba88a2",
+    "snapshotAfter": {
+      "sender": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+      "senderBalanceWei": "19979000000000000",
+      "senderBalancePros": "0.019979",
+      "latestNonce": "2",
+      "pendingNonce": "2",
+      "isLikelyActivated": true,
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "blockNumber": "34449227",
+      "faucetAllowance": null,
+      "targetedTargetAllowed": null,
+      "challengeQuota": {
+        "account": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+        "blockTag": "0x20da74b",
+        "remainingWei": "9465230000000000",
+        "remainingPros": "0.00946523",
+        "granted": true
+      },
+      "registryLockedBalanceWei": "409994690520000000000"
+    },
+    "outcome": "INCLUDED",
+    "forensics": {
+      "found": true,
+      "txHash": "0x1317d78e19624d87f3ccc6262fa1054ba26798f5c540fc4cf6ac2faaedba88a2",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x1317d78e19624d87f3ccc6262fa1054ba26798f5c540fc4cf6ac2faaedba88a2",
+      "blockNumber": "34449221",
+      "transactionIndex": 0,
+      "type": "0x53",
+      "status": "SUCCESS (0x1)",
+      "statusRaw": 1,
+      "sender": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+      "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "gasLimit": "53477",
+      "gasUsed": "34266",
+      "effectiveGasPriceGwei": "1.0",
+      "upfrontBudgetWei": "534770000000000",
+      "upfrontBudgetPros": "0.00053477",
+      "actualGasFeeWei": "34266000000000",
+      "actualGasFeePros": "0.000034266",
+      "senderDeltaWei": "0",
+      "senderDeltaPros": "0.0",
+      "senderDeltaSource": "pre_post_snapshot",
+      "feeBearer": "Payer (0xfa219F1493D5ee63cEbC266327E40F0A299D431B) via SponsorRegistry",
+      "classification": "SPONSORED_EXECUTION_SUCCESS",
+      "sponsorApproved": true,
+      "sponsorDecisionSource": "successful_0x53_receipt",
+      "sponsorLogs": [
+        {
+          "kind": "CHALLENGE_QUOTA_RESERVED",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "sender": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+          "nonce": "1",
+          "reservedWei": "534770000000000",
+          "reservedPros": "0.00053477",
+          "remainingWei": "9465230000000000",
+          "remainingPros": "0.00946523"
+        }
+      ],
+      "attributionRuleNote": "Attributed via tx type (0x53), receipt gasUsed * effectiveGasPrice, sender balance delta, and per-tx Payer logs (independent of shared Vault noise)."
+    },
+    "reused": true,
+    "reuseSource": "evidence/b-control.json"
+  },
+  "verdict": {
+    "note": "Dry-run preview complete. Pass --broadcast to execute on Pharos Atlantic."
+  }
+}

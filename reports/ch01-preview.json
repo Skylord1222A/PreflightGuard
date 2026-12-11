@@ -1,0 +1,224 @@
+{
+  "challenge": "01-identity-and-call-isolation",
+  "chainId": 688689,
+  "broadcast": false,
+  "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+  "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "accounts": {
+    "A": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+    "B": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+    "C": "0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB"
+  },
+  "quotaStart": {
+    "A": {
+      "account": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+      "blockTag": "latest",
+      "remainingWei": "20000000000000000",
+      "remainingPros": "0.02",
+      "granted": true
+    },
+    "B": {
+      "account": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+      "blockTag": "latest",
+      "remainingWei": "10000000000000000",
+      "remainingPros": "0.01",
+      "granted": true
+    },
+    "C": {
+      "account": "0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB",
+      "blockTag": "latest",
+      "remainingWei": "0",
+      "remainingPros": "0.0",
+      "granted": false
+    }
+  },
+  "cSpoofAttempt": {
+    "label": "c-spoof-payerdata",
+    "chainId": 688689,
+    "broadcast": false,
+    "sender": "0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "payerLabel": "challengeSponsor",
+    "valueWei": "0",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+    "payerData": "0x00000000000000000000000069de4916f05bc6b550079d2fc656a71c45483d430000000000000000000000000000000000000000000000000000000000000001",
+    "nonce": "1",
+    "gasSizing": {
+      "estimatedGas": null,
+      "estimationRejected": {
+        "code": "CALL_EXCEPTION",
+        "message": "execution reverted (no data present; likely require(false) occurred"
+      },
+      "chosenGasLimit": "150000",
+      "maxFeePerGas": "10000000000",
+      "upfrontReserveWei": "1500000000000000",
+      "upfrontReservePros": "0.0015"
+    },
+    "policyPreview": {
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "decision": "InsufficientBudget",
+      "approved": false,
+      "reserveWei": "1500000000000000",
+      "remainingWei": "0",
+      "note": "Read-only preview at the latest block. Execution in a later block is binding."
+    },
+    "precomputedTxHash": "0x29cc2bf4a03e84562871a1e26d9b758cfa5bb0b97060a9a4b0a076f2c96ff791",
+    "snapshotBefore": {
+      "sender": "0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB",
+      "senderBalanceWei": "19979000000000000",
+      "senderBalancePros": "0.019979",
+      "latestNonce": "1",
+      "pendingNonce": "1",
+      "isLikelyActivated": true,
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "blockNumber": "34449162",
+      "faucetAllowance": null,
+      "targetedTargetAllowed": null,
+      "challengeQuota": {
+        "account": "0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB",
+        "blockTag": "0x20da70a",
+        "remainingWei": "0",
+        "remainingPros": "0.0",
+        "granted": false
+      },
+      "registryLockedBalanceWei": "409994724786000000000"
+    },
+    "outcome": "PREVIEW_ONLY",
+    "note": "Dry-run preview only. Add --broadcast to submit the raw 0x53 transaction."
+  },
+  "aTamperAttempt": {
+    "label": "a-tamper",
+    "chainId": 688689,
+    "broadcast": false,
+    "sender": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "payerLabel": "challengeSponsor",
+    "valueWei": "1",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+    "payerData": "0x",
+    "nonce": "1",
+    "gasSizing": {
+      "estimatedGas": null,
+      "estimationRejected": {
+        "code": "CALL_EXCEPTION",
+        "message": "execution reverted (no data present; likely require(false) occurred"
+      },
+      "chosenGasLimit": "150000",
+      "maxFeePerGas": "10000000000",
+      "upfrontReserveWei": "1500000000000000",
+      "upfrontReservePros": "0.0015"
+    },
+    "policyPreview": {
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "decision": "NonZeroValue",
+      "approved": false,
+      "reserveWei": "0",
+      "remainingWei": "20000000000000000",
+      "note": "Read-only preview at the latest block. Execution in a later block is binding."
+    },
+    "precomputedTxHash": "0xfa9ebef3cb307a584093cf52a495eae2c3529802c36a6a22b093f19a3caf6c8f",
+    "snapshotBefore": {
+      "sender": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+      "senderBalanceWei": "19979000000000000",
+      "senderBalancePros": "0.019979",
+      "latestNonce": "1",
+      "pendingNonce": "1",
+      "isLikelyActivated": true,
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "blockNumber": "34449164",
+      "faucetAllowance": null,
+      "targetedTargetAllowed": null,
+      "challengeQuota": {
+        "account": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+        "blockTag": "0x20da70c",
+        "remainingWei": "20000000000000000",
+        "remainingPros": "0.02",
+        "granted": true
+      },
+      "registryLockedBalanceWei": "409994724786000000000"
+    },
+    "outcome": "PREVIEW_ONLY",
+    "note": "Dry-run preview only. Add --broadcast to submit the raw 0x53 transaction."
+  },
+  "bControlAttempt": {
+    "label": "b-control",
+    "chainId": 688689,
+    "broadcast": false,
+    "sender": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "payerLabel": "challengeSponsor",
+    "valueWei": "0",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+    "payerData": "0x",
+    "nonce": "1",
+    "gasSizing": {
+      "estimatedGas": "44564",
+      "estimationRejected": null,
+      "chosenGasLimit": "53477",
+      "maxFeePerGas": "10000000000",
+      "upfrontReserveWei": "534770000000000",
+      "upfrontReservePros": "0.00053477"
+    },
+    "policyPreview": {
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "decision": "Approved",
+      "approved": true,
+      "reserveWei": "534770000000000",
+      "remainingWei": "10000000000000000",
+      "note": "Read-only preview at the latest block. Execution in a later block is binding."
+    },
+    "precomputedTxHash": "0x1317d78e19624d87f3ccc6262fa1054ba26798f5c540fc4cf6ac2faaedba88a2",
+    "snapshotBefore": {
+      "sender": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+      "senderBalanceWei": "19979000000000000",
+      "senderBalancePros": "0.019979",
+      "latestNonce": "1",
+      "pendingNonce": "1",
+      "isLikelyActivated": true,
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "blockNumber": "34449165",
+      "faucetAllowance": null,
+      "targetedTargetAllowed": null,
+      "challengeQuota": {
+        "account": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+        "blockTag": "0x20da70d",
+        "remainingWei": "10000000000000000",
+        "remainingPros": "0.01",
+        "granted": true
+      },
+      "registryLockedBalanceWei": "409994724786000000000"
+    },
+    "outcome": "PREVIEW_ONLY",
+    "note": "Dry-run preview only. Add --broadcast to submit the raw 0x53 transaction.",
+    "reused": false
+  },
+  "quotaEnd": {
+    "A": {
+      "account": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+      "blockTag": "latest",
+      "remainingWei": "20000000000000000",
+      "remainingPros": "0.02",
+      "granted": true
+    },
+    "B": {
+      "account": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+      "blockTag": "latest",
+      "remainingWei": "10000000000000000",
+      "remainingPros": "0.01",
+      "granted": true
+    },
+    "C": {
+      "account": "0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB",
+      "blockTag": "latest",
+      "remainingWei": "0",
+      "remainingPros": "0.0",
+      "granted": false
+    }
+  },
+  "verdict": {
+    "note": "Dry-run preview complete. Pass --broadcast to execute on Pharos Atlantic."
+  }
+}

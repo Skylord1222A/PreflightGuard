@@ -1,0 +1,143 @@
+{
+  "status": "ATLANTIC_PREFLIGHT_OK",
+  "rpcHost": "pharos-atlantic.g.alchemy.com",
+  "rpcAdvisory": "Custom RPC configured.",
+  "chainId": 688689,
+  "latestBlock": 34451186,
+  "gasPriceGwei": "1.0",
+  "contracts": {
+    "faucetSponsor": {
+      "address": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356",
+      "codeBytes": 268
+    },
+    "targetedSponsor": {
+      "address": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66",
+      "codeBytes": 268
+    },
+    "challengeSponsor": {
+      "address": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "codeBytes": 6483
+    },
+    "sponsorRegistry": {
+      "address": "0x6971878D08a820dCd2ac83a879752788aDE4F6C5",
+      "codeBytes": 268
+    },
+    "referenceApp": {
+      "address": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+      "codeBytes": 219
+    },
+    "racePoolSponsor": {
+      "configured": false,
+      "note": "Optional / set via .env when announced"
+    }
+  },
+  "liveSponsorPools": {
+    "faucetSponsorLockedPros": "999.961881184",
+    "targetedSponsorLockedPros": "999.998729613",
+    "faucetDefaultAllowancePros": "0.01",
+    "faucetWindowSeconds": 86400,
+    "faucetCurrentEpoch": 20798
+  },
+  "challengeSponsor": {
+    "configured": true,
+    "address": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "paused": false,
+    "allowedTarget": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "allowedSelector": "0xa444f5e9",
+    "maxGasLimitPerTx": "300000",
+    "vaultLockedPros": "409.994656287",
+    "vaultMaxGasPriceGwei": "20.0",
+    "vaultPendingExitPros": "0.0",
+    "kitMaxFeePerGasGwei": "1.0",
+    "reservePerRevertCallPros": "0.00015",
+    "accounts": [
+      {
+        "slot": "A",
+        "address": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+        "granted": true,
+        "remainingPros": "0.0185",
+        "revertCallsAffordable": "123"
+      },
+      {
+        "slot": "B",
+        "address": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+        "granted": true,
+        "remainingPros": "0.00946523",
+        "revertCallsAffordable": "63"
+      },
+      {
+        "slot": "C",
+        "address": "0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB",
+        "granted": false,
+        "remainingPros": "0.0",
+        "revertCallsAffordable": "0"
+      }
+    ],
+    "warnings": []
+  },
+  "configuredAccounts": [
+    {
+      "slot": "A",
+      "sender": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+      "senderBalanceWei": "19921651000000000",
+      "senderBalancePros": "0.019921651",
+      "latestNonce": "4",
+      "pendingNonce": "4",
+      "isLikelyActivated": true,
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "blockNumber": "34451195",
+      "faucetAllowance": null,
+      "targetedTargetAllowed": null,
+      "challengeQuota": {
+        "account": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+        "blockTag": "0x20daefb",
+        "remainingWei": "18500000000000000",
+        "remainingPros": "0.0185",
+        "granted": true
+      },
+      "registryLockedBalanceWei": "409994656287000000000"
+    },
+    {
+      "slot": "B",
+      "sender": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+      "senderBalanceWei": "19979000000000000",
+      "senderBalancePros": "0.019979",
+      "latestNonce": "2",
+      "pendingNonce": "2",
+      "isLikelyActivated": true,
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "blockNumber": "34451197",
+      "faucetAllowance": null,
+      "targetedTargetAllowed": null,
+      "challengeQuota": {
+        "account": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+        "blockTag": "0x20daefd",
+        "remainingWei": "9465230000000000",
+        "remainingPros": "0.00946523",
+        "granted": true
+      },
+      "registryLockedBalanceWei": "409994656287000000000"
+    },
+    {
+      "slot": "C",
+      "sender": "0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB",
+      "senderBalanceWei": "19949880000000000",
+      "senderBalancePros": "0.01994988",
+      "latestNonce": "2",
+      "pendingNonce": "2",
+      "isLikelyActivated": true,
+      "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+      "blockNumber": "34451198",
+      "faucetAllowance": null,
+      "targetedTargetAllowed": null,
+      "challengeQuota": {
+        "account": "0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB",
+        "blockTag": "0x20daefe",
+        "remainingWei": "0",
+        "remainingPros": "0.0",
+        "granted": false
+      },
+      "registryLockedBalanceWei": "409994656287000000000"
+    }
+  ]
+}

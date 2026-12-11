@@ -94,6 +94,52 @@ only — see `live.py`:
 Live mode **refuses to run** until the willPay ABI is supplied.
 No private keys are ever read, printed or stored.
 
+## Live evidence (Atlantic, 11–12 Dec 2026)
+
+Real transactions against ChallengeSponsor
+`0xfa219F1493D5ee63cEbC266327E40F0A299D431B` and ReferenceApp
+`0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983` (selector `0xa444f5e9`,
+gas cap 300,000). The final preflight ran over an Alchemy Atlantic
+endpoint: chain 688689, block 34,451,186, gas price 1.0 gwei, and
+bytecode present at every configured address.
+
+**ChallengeSponsor quotas (PROS, from the final preflight):**
+
+| Account | Assigned | Remaining | Granted |
+|---|---|---|---|
+| A | 0.02 | **0.0185** | yes |
+| B | 0.01 | **0.00946523** | yes |
+| C | 0 | **0** | no |
+
+**Five confirmed transactions:**
+
+- C `payerData` spoof — `0x29cc2bf4a03e84562871a1e26d9b758cfa5bb0b97060a9a4b0a076f2c96ff791`
+  (`0x53`, reverted, sponsor declined; C paid 0.00002912 PROS own gas, quota stayed 0)
+- A value tamper — `0xfa9ebef3cb307a584093cf52a495eae2c3529802c36a6a22b093f19a3caf6c8f`
+  (`0x53`, reverted, declined; A paid 0.000027399 PROS, quota untouched)
+- B control — `0x1317d78e19624d87f3ccc6262fa1054ba26798f5c540fc4cf6ac2faaedba88a2`
+  (`0x53`, success, payer-paid; B paid 0 PROS, quota 0.01 → 0.00946523)
+- A approved app revert — `0x78223486b1170ba155dd5dcbfd8c39a32fd213a27c91d82e18ad7f32ee593357`
+  (`0x53`, status `0x0`, payer-paid; A paid 0, quota 0.02 → 0.0185; the
+  reservation is consumed — expected protocol behaviour)
+- A direct `willPay` call — `0x611457ada990374fff233fc506eb0930b23f436dc72214205ed61585f8ccf8a8`
+  (`0x2`, success, self-paid; A paid 0.00002995 PROS, quota untouched)
+
+Full transcripts: `SUBMISSION_PROOF.md`, `evidence/challenge-0*.json`,
+`evidence/b-control.json`, `evidence/boundary-summary.json`, and `reports/`.
+
+**Caveat — `verify --live` is still a stub.** It refuses at the
+on-chain submission stage, and this repo contains no signer or
+broadcaster. The five live transactions were sent with the official
+starter kit's challenge scripts (v0.20.0); Preflight Guard's rule
+engine (`check`, `quota`, `receipts`) was then run on the live
+receipts and quota snapshots. The mock `verify` path remains the only
+end-to-end automated run in this repo.
+
+**Secret hygiene.** The A/B/C keys stayed outside this repository; a
+scan of every committed evidence and report file found **0 key
+matches** and no RPC endpoint with credentials.
+
 ## Honest limits
 
 - Preflight Guard **cannot change the protocol rule** that an
@@ -101,17 +147,19 @@ No private keys are ever read, printed or stored.
   It can only warn you before you send a tx likely to revert, and
   prove afterwards that it happened.
 - The **8-field `PaymentContext` definition and the `willPay` ABI
-  are NOT in the public docs** (verified 8 Dec 2026) and are not
-  invented here. They are gated behind registration (Quickstart).
-  Until registration hands them over, live mode refuses to run —
-  by design.
+  are NOT in the public docs** and are not invented here. They come
+  from the registered Quickstart. The live adapter still refuses to
+  broadcast — see the caveat above; live data here came from the
+  official starter kit, and the guard ran on that data.
 - Quota is accounted in **gas units**, so every number is auditable
   from a receipt (`gas_used`) without inventing a PHRS price.
-- The only real contract addresses in this repo are the two sponsor
-  contracts named in the field-check report: warmup
-  `0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356` and core
-  `0x78e4F60a08118F57b63f063bAC296cC38a4adA66`. Everything else is a
-  labelled mock fixture. No fake tx hashes, no fake explorer links.
+- Real contract addresses in this repo: warmup
+  `0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356`, core
+  `0x78e4F60a08118F57b63f063bAC296cC38a4adA66`, ChallengeSponsor
+  `0xfa219F1493D5ee63cEbC266327E40F0A299D431B`, and ReferenceApp
+  `0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983`. Everything else is a
+  labelled mock fixture. No fake tx hashes, no fake explorer links;
+  the links in `SUBMISSION_PROOF.md` resolve to real Atlantic txs.
 
 ## Files
 
@@ -123,7 +171,9 @@ No private keys are ever read, printed or stored.
 | `verify.py` | Boundary-verification runner (families A, B, C) |
 | `tests/` | Unit tests (33) — guard rules, fees, quota, verify, mock labelling |
 | `examples/` | Sponsor snapshot + two receipt examples (all mock) |
-| `evidence/` | Output of `verify` runs (`verify-mock.json`) |
+| `evidence/` | Mock verify output plus the live Challenge 01/02 transcripts, B control, and boundary summary |
+| `SUBMISSION_PROOF.md` | Live fee-attribution proof with full explorer-linked tx hashes |
+| `reports/` | Raw preflight and challenge run transcripts (Alchemy Atlantic) |
 | `VERIFY.md` | Boundary evidence format and case list |
 | `SUBMISSION.md` | Challenge submission checklist |
 
