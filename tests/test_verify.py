@@ -43,9 +43,11 @@ class TestVerifyMock(unittest.TestCase):
         self.assertTrue(cases[0]["passed"])
         self.assertIn("Approved=1", cases[0]["detail"])
 
-    def test_live_verify_refuses_without_registration(self):
-        with self.assertRaises(LiveNotReadyError):
-            run_verify(live=True, out_dir=tempfile.mkdtemp())
+    def test_live_verify_blocks_without_rpc_or_keys(self):
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"PHAROS_RPC_URL": ""}):
+            with self.assertRaises(LiveNotReadyError):
+                run_verify(live=True, out_dir=tempfile.mkdtemp())
 
 
 if __name__ == "__main__":

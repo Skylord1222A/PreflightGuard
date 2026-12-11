@@ -13,9 +13,10 @@ deterministic mock sponsor (default, labelled "mock"):
   accounts share one remaining micro-pool slot; at most one is
   approved, in-block order reconstructed from receipts.
 
-Live mode (--live) is a plug-in: it refuses to run until the
-willPay ABI and sponsor address are supplied via the environment
-(see live.py). No live run is faked from mock data.
+Live mode (--live) signs and broadcasts a real 0x53 transaction:
+Account A probes (app revert, gas bloat) are blocked before signing,
+Account B sends the clean control, and Account C is a read-only
+zero-quota check. See live_tx.py. No live run is faked from mock data.
 
 Output: a pass/fail table printed to stdout, plus evidence JSON
 written to evidence/ (snapshots + per-case quota deltas + reasons).
@@ -237,7 +238,8 @@ def run_family_c(sponsor: MockSponsor) -> list:
 
 def run_verify(live: bool = False, out_dir: str = "evidence") -> dict:
     """Run families A, B and C. Returns the evidence dict; raises
-    LiveNotReadyError in live mode until the gated spec is supplied."""
+    LiveNotReadyError in live mode until the RPC URL and A/B/C keys
+    are present."""
     source = "live" if live else "mock"
     if live:
         config = live_config_from_env()
@@ -245,21 +247,20 @@ def run_verify(live: bool = False, out_dir: str = "evidence") -> dict:
         if missing:
             raise LiveNotReadyError(
                 "Live verify is not ready — missing: " + "; ".join(missing)
-                + ". Register for the challenge to get the Quickstart, "
-                "the willPay ABI and the assigned A/B/C accounts, then set "
-                "the PHAROS_* environment variables. See live.py / README.md."
+                + ". Set PHAROS_RPC_URL explicitly and provide PRIVATE_KEY_A/B/C "
+                "via the shell or a git-ignored local env file. See live.py / "
+                "README.md."
             )
-        # The ABI file itself is the gate: loading it proves the spec
-        # was actually supplied, not invented.
-        from live import load_willpay_abi
-        load_willpay_abi(config)
-        raise LiveNotReadyError(
-            "Live verify is wired to the ABI plug-in, but on-chain "
-            "submission of 0x53 transactions is not implemented yet: the "
-            "Quickstart's tx-construction steps are still gated behind "
-            "registration. Mock verify is the complete, runnable path "
-            "until then."
-        )
+        from live_tx import run_live_verify
+
+        result = run_live_verify(config)
+        result["run_at_utc"] = datetime.now(timezone.utc).isoformat()
+        os.makedirs(out_dir, exist_ok=True)
+        path = os.path.join(out_dir, "verify-live.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(result, fh, indent=2)
+        result["evidence_file"] = path
+        return result
 
     sponsor = _fresh_mock()
     cases = []

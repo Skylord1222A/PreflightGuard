@@ -1,119 +1,117 @@
-"""Live Atlantic Testnet adapter — PLUG-IN POINT, not yet live.
+"""Live Atlantic Testnet adapter (configuration + read-only RPC).
 
-The challenge's Quickstart, the 8-field PaymentContext definition,
-the willPay ABI and the assigned A/B/C accounts are gated behind
-registration, which has NOT been done yet. This module therefore
-does NOT invent any of them. It:
+Live verify is implemented end-to-end in ``live_tx.py`` (stdlib-only
+0x53 signing/broadcasting). This module:
 
-* reads configuration from environment variables only
-  (PHAROS_RPC_URL, SPONSOR_ADDRESS, PHAROS_EXPLORER_URL,
-  PHAROS_WILLPAY_ABI_PATH, ACCOUNT_A/B/C_ADDRESS),
+* loads local, git-ignored env files in-process (``.env`` then
+  ``cohort_90.env``; the shell environment always wins),
+* collects configuration naming secrets by variable name only,
 * performs stdlib-only JSON-RPC reads (urllib, no dependencies),
-* refuses to run live until the willPay ABI file is present, and
-* raises a clear LiveNotReadyError naming exactly what is missing.
+* refuses live verify until an explicit RPC URL and the A/B/C keys
+  are present, with a LiveNotReadyError naming exactly what is
+  missing — never a value.
 
-Once registration hands over the Quickstart, the only change needed
-is: drop the real willPay ABI JSON into the path named by
-PHAROS_WILLPAY_ABI_PATH (and, if the sponsor exposes a quota view
-function, name it in PHAROS_QUOTA_FUNCTION). No guard, mock or
-verify logic changes.
-
-Known public values (from the field-check report, 8 Dec 2026):
-* Atlantic Testnet chain ID 688689
-* Public RPC https://atlantic.dplabs-internal.com
-* Explorer https://atlantic.pharosscan.xyz
-* Rate limit 500 requests / 5 min, max 64 pending txs per address
+Known public values (Atlantic):
+* chain ID 688689
+* public RPC https://atlantic.dplabs-internal.com
+* explorer https://atlantic.pharosscan.xyz
 """
 
 from __future__ import annotations
 
 import json
 import os
+import re
+import urllib.parse
 import urllib.request
 
 DEFAULT_RPC_URL = "https://atlantic.dplabs-internal.com"
 DEFAULT_EXPLORER_URL = "https://atlantic.pharosscan.xyz"
 ATLANTIC_CHAIN_ID = 688689
 
-# Environment variables (placeholders only — never real values in repo).
-ENV_VARS = {
-    "PHAROS_RPC_URL": "Atlantic RPC endpoint (default: public Atlantic RPC)",
-    "SPONSOR_ADDRESS": "Sponsor contract address to probe (e.g. the assigned TargetedSponsor)",
-    "PHAROS_EXPLORER_URL": "Block explorer base URL",
-    "PHAROS_WILLPAY_ABI_PATH": "Path to the willPay/PaymentContext ABI JSON from the Quickstart",
-    "PHAROS_QUOTA_FUNCTION": "Name of the sponsor quota view function, if one exists",
-    "ACCOUNT_A_ADDRESS": "Assigned account A address (from registration)",
-    "ACCOUNT_B_ADDRESS": "Assigned account B address (from registration)",
-    "ACCOUNT_C_ADDRESS": "Assigned account C address (from registration)",
-}
+# Verified public challenge contracts (not secrets).
+DEFAULT_CHALLENGE_SPONSOR = "0xfa219F1493D5ee63cEbC266327E40F0A299D431B"
+DEFAULT_REFERENCE_APP = "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983"
 
+ENV_FILES = (".env", "cohort_90.env")
+
+
+def load_local_env(repo_root: str | None = None) -> None:
+    """Load local env files in-process; shell values take precedence.
+
+    Only key names are ever touched by this module. Values loaded here
+    are not returned, printed or written; ``live_tx`` reads the
+    private keys it needs straight from the process environment.
+    """
+    root = repo_root or os.path.dirname(os.path.abspath(__file__))
+    for name in ENV_FILES:
+        path = os.path.join(root, name)
+        if not os.path.isfile(path):
+            continue
+        with open(path, "r", encoding="utf-8") as fh:
+            for raw in fh:
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip()
+                if (value.startswith('"') and value.endswith('"')) or (
+                    value.startswith("'") and value.endswith("'")
+                ):
+                    value = value[1:-1]
+                os.environ.setdefault(key, value)
+
+
+def _key_present(slot: str) -> bool:
+    raw = (os.environ.get(f"PRIVATE_KEY_{slot}") or "").strip()
+    return bool(re.fullmatch(r"(0x)?[0-9a-fA-F]{64}", raw))
 
 class LiveNotReadyError(RuntimeError):
-    """Raised when live mode is requested but the gated spec is missing."""
+    """Raised when live mode is requested but required config is missing."""
 
 
 def live_config_from_env() -> dict:
-    """Collect live configuration from the environment. No secrets are
-    printed or stored; private keys are never read."""
+    """Collect live configuration. No secret value is returned."""
+    load_local_env()
+    rpc_url = (os.environ.get("PHAROS_RPC_URL") or "").strip()
+    host = ""
+    if rpc_url:
+        host = urllib.parse.urlsplit(rpc_url).hostname or ""
     return {
-        "rpc_url": os.environ.get("PHAROS_RPC_URL", DEFAULT_RPC_URL),
-        "sponsor_address": os.environ.get("SPONSOR_ADDRESS", ""),
+        "rpc_url": rpc_url or DEFAULT_RPC_URL,
+        "rpc_explicit": bool(rpc_url),
+        "rpc_host": host,
+        "challenge_sponsor": (
+            os.environ.get("PHAROS_CHALLENGE_SPONSOR") or DEFAULT_CHALLENGE_SPONSOR
+        ).strip(),
+        "reference_app": (
+            os.environ.get("PHAROS_REFERENCE_APP") or DEFAULT_REFERENCE_APP
+        ).strip(),
         "explorer_url": os.environ.get("PHAROS_EXPLORER_URL", DEFAULT_EXPLORER_URL),
-        "willpay_abi_path": os.environ.get("PHAROS_WILLPAY_ABI_PATH", ""),
-        "quota_function": os.environ.get("PHAROS_QUOTA_FUNCTION", ""),
-        "accounts": {
+        "account_addresses": {
             "A": os.environ.get("ACCOUNT_A_ADDRESS", ""),
             "B": os.environ.get("ACCOUNT_B_ADDRESS", ""),
             "C": os.environ.get("ACCOUNT_C_ADDRESS", ""),
         },
+        "keys_present": {slot: _key_present(slot) for slot in ("A", "B", "C")},
     }
 
 
-def load_willpay_abi(config: dict) -> list:
-    """Load the willPay ABI from the path in the environment.
-
-    Raises LiveNotReadyError until the Quickstart ABI is supplied.
-    The ABI is NEVER invented here.
-    """
-    path = config.get("willpay_abi_path", "")
-    if not path:
-        raise LiveNotReadyError(
-            "Live mode is not ready: PHAROS_WILLPAY_ABI_PATH is not set. "
-            "The 8-field PaymentContext / willPay ABI is gated behind "
-            "registration (Quickstart). Register for the challenge, save "
-            "the ABI JSON the Quickstart provides, and set "
-            "PHAROS_WILLPAY_ABI_PATH to its path. No ABI is invented here."
-        )
-    try:
-        with open(path, "r", encoding="utf-8") as fh:
-            abi = json.load(fh)
-    except FileNotFoundError:
-        raise LiveNotReadyError(
-            f"Live mode is not ready: willPay ABI file not found at {path!r}. "
-            "Check PHAROS_WILLPAY_ABI_PATH."
-        )
-    except json.JSONDecodeError as exc:
-        raise LiveNotReadyError(
-            f"Live mode is not ready: willPay ABI file at {path!r} is not "
-            f"valid JSON: {exc}"
-        )
-    if not isinstance(abi, list) or not abi:
-        raise LiveNotReadyError(
-            f"Live mode is not ready: willPay ABI file at {path!r} is empty "
-            "or not a JSON array of ABI entries."
-        )
-    return abi
-
-
 def check_live_ready(config: dict) -> list:
-    """Return the list of missing live prerequisites (empty = ready)."""
+    """Return the list of missing live prerequisites (empty = ready).
+
+    Live verify writes transactions, so it refuses the public default
+    RPC: PHAROS_RPC_URL must be set explicitly (shell or local .env).
+    """
     missing = []
-    if not config.get("sponsor_address"):
-        missing.append("SPONSOR_ADDRESS is not set (assigned TargetedSponsor address)")
-    if not config.get("willpay_abi_path"):
-        missing.append("PHAROS_WILLPAY_ABI_PATH is not set (willPay ABI from the Quickstart)")
-    if not any(config["accounts"].values()):
-        missing.append("No assigned account addresses set (ACCOUNT_A/B/C_ADDRESS)")
+    if not config.get("rpc_explicit"):
+        missing.append(
+            "PHAROS_RPC_URL is not set (live verify does not use the public default)"
+        )
+    for slot in ("A", "B", "C"):
+        if not config.get("keys_present", {}).get(slot):
+            missing.append(f"PRIVATE_KEY_{slot} is missing or not 32-byte hex")
     return missing
 
 

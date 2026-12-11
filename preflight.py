@@ -16,14 +16,17 @@ Usage (Python stdlib only, no dependencies, no build step):
     python preflight.py receipts --file receipt.json
     python preflight.py quota --snapshot sponsor.json
     python preflight.py verify            # mock mode (default)
-    python preflight.py verify --live     # refuses until registered
+    python preflight.py verify --live     # live Atlantic check/sign/broadcast
 
 Snapshots are JSON files describing a sponsor pool; see
 examples/sponsor-example.json. In mock mode every output is labelled
-"mock". Live mode reads configuration from environment variables only
-(see live.py) and refuses to run until the willPay ABI from the
-challenge Quickstart is supplied — the 8-field PaymentContext is
-NOT invented here.
+"mock". Live mode (live_tx.py) is a full end-to-end run: policy
+check, target simulation, gas sizing, 0x53 signing, broadcast,
+receipt parse and quota readback. It reads configuration — including
+the A/B/C keys — from the process environment only, sends at most one
+transaction (the B control), and never prints or stores a key. The
+8-field PaymentContext is implemented from the challenge starter kit,
+not invented here.
 """
 
 from __future__ import annotations
@@ -178,7 +181,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_quota)
 
     p = sub.add_parser("verify", help="Run boundary verification families A, B and C.")
-    p.add_argument("--live", action="store_true", help="Live mode (refuses until registered).")
+    p.add_argument("--live", action="store_true", help="Live Atlantic run (sends one B control).")
     p.set_defaults(func=cmd_verify)
 
     return parser

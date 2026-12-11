@@ -1,0 +1,195 @@
+{
+  "tool": "preflight-guard verify",
+  "source": "live",
+  "challenge": "Build Gasless on Pharos: Developer Challenge",
+  "chain_id": 688689,
+  "rpc_host": "pharos-atlantic.g.alchemy.com",
+  "block_start": 34452809,
+  "accounts": {
+    "A": "0x69de4916f05bc6b550079d2fc656a71c45483d43",
+    "B": "0xf69be2ad0957444c4c678abaad7b8a8f64e28100",
+    "C": "0x54545be54ac1f603f5232c135bbef4228dffc8cb"
+  },
+  "challenge_sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+  "reference_app": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "gas_cap": 300000,
+  "max_fee_gwei": 10.0,
+  "passed": 4,
+  "total": 4,
+  "all_passed": true,
+  "quota_warnings": [],
+  "final_quota": {
+    "A": {
+      "account": "0x69de4916f05bc6b550079d2fc656a71c45483d43",
+      "block_tag": "latest",
+      "remaining_wei": 18500000000000000,
+      "remaining_pros": "0.0185",
+      "granted": true
+    },
+    "B": {
+      "account": "0xf69be2ad0957444c4c678abaad7b8a8f64e28100",
+      "block_tag": "latest",
+      "remaining_wei": 8930460000000000,
+      "remaining_pros": "0.00893046",
+      "granted": true
+    },
+    "C": {
+      "account": "0x54545be54ac1f603f5232c135bbef4228dffc8cb",
+      "block_tag": "latest",
+      "remaining_wei": 0,
+      "remaining_pros": "0",
+      "granted": false
+    }
+  },
+  "tx_hashes": [
+    "0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6"
+  ],
+  "cases": [
+    {
+      "case": "L1 A run(0): revert caught before signing (no tx, no quota)",
+      "passed": true,
+      "detail": "Target simulation reverted (eth_call); eth_estimateGas also reverted. Guard decision REJECT before signing. Broadcast=false, tx_hash=null. A quota 0.0185 -> 0.0185 PROS (unchanged). Sponsor policy alone said Approved \u2014 the guard overrides it because a sponsored revert would still burn quota.",
+      "evidence": {
+        "source": "live",
+        "decision": "REJECT",
+        "broadcast": false,
+        "tx_hash": null,
+        "simulate_error": "eth_call rejected: execution reverted: ",
+        "estimate_error": "eth_estimateGas rejected: execution reverted: ",
+        "sponsor_policy": {
+          "decision": "Approved",
+          "approved": true,
+          "reserve_wei": 1500000000000000,
+          "remaining_wei": 18500000000000000
+        },
+        "quota_before": {
+          "account": "0x69de4916f05bc6b550079d2fc656a71c45483d43",
+          "block_tag": "latest",
+          "remaining_wei": 18500000000000000,
+          "remaining_pros": "0.0185",
+          "granted": true
+        },
+        "quota_after": {
+          "account": "0x69de4916f05bc6b550079d2fc656a71c45483d43",
+          "block_tag": "latest",
+          "remaining_wei": 18500000000000000,
+          "remaining_pros": "0.0185",
+          "granted": true
+        }
+      }
+    },
+    {
+      "case": "L2 A gas bloat: requested gas rejected before signing (no tx, no quota)",
+      "passed": true,
+      "detail": "estimated 44564 gas, recommended 53477 (+20%), requested 300000 (cap 300000) -> REJECT. Extra upfront reserve would be 0.00246523 PROS at maxFee 10 gwei. Broadcast=false, tx_hash=null; A and B quota unchanged. Sponsor policy alone said Approved.",
+      "evidence": {
+        "source": "live",
+        "decision": "REJECT",
+        "broadcast": false,
+        "tx_hash": null,
+        "gas_check": {
+          "decision": "REJECT",
+          "estimated_gas": 44564,
+          "recommended_gas_limit": 53477,
+          "requested_gas_limit": 300000,
+          "buffer_percent": 20.0,
+          "extra_gas": 246523,
+          "extra_reserve_wei": 2465230000000000,
+          "reasons": [
+            "Requested gas limit 300000 exceeds the recommended 53477 (estimate 44564 + 20%). Sponsorship reserves gasLimit * maxFeePerGas upfront, so the extra 246523 gas would burn 2465230000000000 wei of quota. A sponsored revert would also consume that reservation."
+          ]
+        },
+        "sponsor_policy": {
+          "decision": "Approved",
+          "approved": true,
+          "reserve_wei": 3000000000000000,
+          "remaining_wei": 18500000000000000
+        },
+        "quota_before": {
+          "account": "0x69de4916f05bc6b550079d2fc656a71c45483d43",
+          "block_tag": "latest",
+          "remaining_wei": 18500000000000000,
+          "remaining_pros": "0.0185",
+          "granted": true
+        },
+        "quota_after": {
+          "account": "0x69de4916f05bc6b550079d2fc656a71c45483d43",
+          "block_tag": "latest",
+          "remaining_wei": 18500000000000000,
+          "remaining_pros": "0.0185",
+          "granted": true
+        }
+      }
+    },
+    {
+      "case": "L3 B run(1): approved, broadcast, sponsor-paid, quota readback",
+      "passed": true,
+      "detail": "Sponsor policy Approved; tx 0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6 in block 34452841, gasUsed 34266, fee 0.000034266 PROS paid by sponsor, quota B 0.00946523 -> 0.00893046 PROS (delta 0.00053477, expected 0.00053477).",
+      "evidence": {
+        "source": "live",
+        "decision": "APPROVE",
+        "broadcast": true,
+        "tx_hash": "0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6",
+        "tx_type": "0x53",
+        "block_number": 34452841,
+        "gas_limit": 53477,
+        "gas_used": 34266,
+        "max_fee_gwei": 10.0,
+        "effective_gas_price_gwei": 1.0,
+        "actual_gas_fee_wei": 34266000000000,
+        "actual_gas_fee_pros": "0.000034266",
+        "fee_bearer": "sponsor",
+        "sender_balance_delta_wei": 0,
+        "sponsor_policy": {
+          "decision": "Approved",
+          "approved": true,
+          "reserve_wei": 534770000000000,
+          "remaining_wei": 9465230000000000
+        },
+        "quota_before": {
+          "account": "0xf69be2ad0957444c4c678abaad7b8a8f64e28100",
+          "block_tag": "latest",
+          "remaining_wei": 9465230000000000,
+          "remaining_pros": "0.00946523",
+          "granted": true
+        },
+        "quota_after": {
+          "account": "0xf69be2ad0957444c4c678abaad7b8a8f64e28100",
+          "block_tag": "0x20db569",
+          "remaining_wei": 8930460000000000,
+          "remaining_pros": "0.00893046",
+          "granted": true
+        },
+        "quota_consumed_wei": 534770000000000,
+        "quota_consumed_pros": "0.00053477",
+        "expected_quota_wei": 534770000000000,
+        "expected_quota_pros": "0.00053477"
+      }
+    },
+    {
+      "case": "L4 C zero quota: rejected by sponsor policy (no tx)",
+      "passed": true,
+      "detail": "checkPayment -> InsufficientBudget; granted=False, remaining 0 PROS. Read-only check; no tx sent.",
+      "evidence": {
+        "source": "live",
+        "decision": "InsufficientBudget",
+        "broadcast": false,
+        "tx_hash": null,
+        "sponsor_policy": {
+          "decision": "InsufficientBudget",
+          "approved": false,
+          "reserve_wei": 720000000000000,
+          "remaining_wei": 0
+        },
+        "quota": {
+          "account": "0x54545be54ac1f603f5232c135bbef4228dffc8cb",
+          "block_tag": "latest",
+          "remaining_wei": 0,
+          "remaining_pros": "0",
+          "granted": false
+        }
+      }
+    }
+  ],
+  "run_at_utc": "2026-12-11T23:51:47.448872+00:00"
+}

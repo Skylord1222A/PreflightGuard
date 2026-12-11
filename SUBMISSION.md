@@ -12,12 +12,12 @@ Track: **Track 2 — Preflight Guard, Diagnostics, Pool Monitor**
 Registration is complete and the assigned A/B/C accounts were used only
 within the challenge environment. Final ChallengeSponsor
 (`0xfa219F1493D5ee63cEbC266327E40F0A299D431B`) quotas: A **0.0185**,
-B **0.00946523**, C **0** PROS. The final preflight ran on chain 688689 at
+B **0.00893046**, C **0** PROS. The final preflight ran on chain 688689 at
 block 34,451,186 (gas price 1.0 gwei) over an Alchemy Atlantic endpoint;
 every configured contract had bytecode.
 
-Five confirmed Atlantic transactions (fee attribution in
-`SUBMISSION_PROOF.md`):
+**Six confirmed Atlantic transactions** (fee attribution in
+`SUBMISSION_PROOF.md` unless noted):
 
 1. C `payerData` spoof — `0x29cc2bf4a03e84562871a1e26d9b758cfa5bb0b97060a9a4b0a076f2c96ff791`
    (0x53, reverted, sponsor declined; C paid 0.00002912 PROS own gas)
@@ -30,14 +30,32 @@ Five confirmed Atlantic transactions (fee attribution in
    protocol behaviour, not a vulnerability)
 5. A direct `willPay` call — `0x611457ada990374fff233fc506eb0930b23f436dc72214205ed61585f8ccf8a8`
    (0x2, success, self-paid; A paid 0.00002995 PROS, quota untouched)
+6. **B clean control sent by Preflight Guard** —
+   `0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6`
+   (0x53, success, block 34,452,841, gas used 34,266, effective gas
+   price 1 gwei; fee payer ChallengeSponsor; B quota 0.00946523 →
+   0.00893046, delta 0.00053477 = gasLimit 53,477 × 10 gwei; B sender
+   balance delta 0)
 
-**Honest caveat:** `python preflight.py verify --live` is still a stub —
-it refuses at the on-chain submission stage, and this repo contains no
-signer or broadcaster. The live transactions were sent with the official
-starter kit v0.20.0 challenge scripts; Preflight Guard's rule engine
-(`check`, `quota`, `receipts`) was run on the resulting live receipts and
-quota snapshots. The mock `verify` path remains the reproducible,
-end-to-end run.
+**`python preflight.py verify --live` is implemented end-to-end** —
+policy check, simulation, gas sizing, 0x53 signing, broadcast, receipt
+parse and quota readback, all in `live_tx.py` (stdlib only; envelope,
+hash and calldata validated byte-for-byte against ethers). The live run
+passed 4/4 and sent exactly one transaction (row 6 above):
+
+- **L1** A `run(0)`: `eth_call` and `eth_estimateGas` both revert, so
+  the guard REJECTs/warns **before signing** — no tx, 0 quota burned,
+  A nonce 4/4.
+- **L2** A gas bloat: estimate 44,564, recommended 53,477 (+20%),
+  requested 300,000 → REJECT before signing with 0.00246523 PROS of
+  extra reservation identified; no tx.
+- **L3** B `run(1)`: APPROVE → sign → broadcast → sponsor-paid
+  receipt, B quota delta exactly the reserved gasLimit × maxFee.
+- **L4** C has zero quota: `checkPayment` returns `InsufficientBudget`,
+  `granted` false; read-only, no tx, C nonce 2/2.
+
+Evidence: `evidence/verify-live.json` (source `live`, 4/4 cases,
+tx hash, gas, fee bearer, quota before/after, RPC hostname only).
 
 ## Before submitting
 
@@ -46,19 +64,22 @@ end-to-end run.
   — this unlocks the Quickstart, the sponsor contracts and the
   assigned A/B/C accounts.
 - [x] Get the **willPay ABI / 8-field PaymentContext** from the
-  Quickstart. Do NOT guess it. Save it as a JSON file and set
-  `PHAROS_WILLPAY_ABI_PATH` to its path.
+  Quickstart. Do NOT guess it. It is implemented directly in
+  `live_tx.py`; no ABI is invented.
 - [x] Set the live environment variables (see README.md):
-  `SPONSOR_ADDRESS`, `ACCOUNT_A_ADDRESS`, `ACCOUNT_B_ADDRESS`,
-  `ACCOUNT_C_ADDRESS`, `PHAROS_RPC_URL` (optional).
-- [x] Attempt the live verify: `python preflight.py verify --live`.
-  It still refuses at the submission stage (stub) — that refusal is
-  the safety check working; see the caveat above.
+  `PHAROS_RPC_URL` (required for live verify) and
+  `PRIVATE_KEY_A` / `PRIVATE_KEY_B` / `PRIVATE_KEY_C` (or a git-ignored
+  local env file). Shell environment wins; keys are read in-process only.
+- [x] Run the live verify: `python preflight.py verify --live`.
+  It passed 4/4 end-to-end: A probes blocked before signing with no
+  broadcast, B clean control sent by the tool, C read-only rejection.
 - [x] Add the live run alongside the labelled mock evidence in
-  `evidence/`: confirmed Atlantic explorer tx hashes, **including the
-  Account B control**, per-account quota snapshots, and the
-  fee-attribution write-up. Mock evidence is never labelled live.
+  `evidence/`: `verify-live.json` plus confirmed Atlantic explorer tx
+  hashes, **including the Account B control**, per-account quota
+  snapshots, and the fee-attribution write-up. Mock evidence is never
+  labelled live.
 - [x] Re-run the full test suite: `python -m unittest discover -s tests`
+  — 34/34 passing (12 Dec 2026).
 - [x] Create the public GitHub repo first (the GitHub App cannot
   create repos), then push this folder to it.
 - [x] Check the repo opens logged-out, contains no `.env`, no private

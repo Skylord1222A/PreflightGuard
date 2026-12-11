@@ -183,6 +183,54 @@ def check_tx(tx: TxRequest, snap: SponsorSnapshot) -> GuardDecision:
     )
 
 
+def recommended_gas_limit(estimated_gas: int, buffer_bps: int = 12000) -> int:
+    """Estimate plus the standard buffer (default +20%), rounded up."""
+    return (int(estimated_gas) * int(buffer_bps) + 9999) // 10000
+
+
+def check_gas_bloat(estimated_gas: int, requested_gas_limit: int,
+                    max_fee_wei: int = 0, buffer_bps: int = 12000) -> dict:
+    """Pre-sign guard for inflated gas limits.
+
+    A sponsored 0x53 transaction reserves ``gasLimit * maxFeePerGas``
+    upfront and that reservation is what consumes quota, so asking for
+    far more gas than the estimate needs wastes quota even when the
+    call succeeds. Requests above estimate + buffer are rejected with
+    the estimated and requested values made explicit.
+    """
+    estimated = int(estimated_gas)
+    requested = int(requested_gas_limit)
+    recommended = recommended_gas_limit(estimated, buffer_bps)
+    extra_gas = max(0, requested - recommended)
+    extra_reserve = extra_gas * int(max_fee_wei)
+    buffer_pct = (int(buffer_bps) - 10000) / 100
+    result = {
+        "decision": "APPROVE",
+        "estimated_gas": estimated,
+        "recommended_gas_limit": recommended,
+        "requested_gas_limit": requested,
+        "buffer_percent": buffer_pct,
+        "extra_gas": extra_gas,
+        "extra_reserve_wei": extra_reserve,
+        "reasons": [],
+    }
+    if requested > recommended:
+        result["decision"] = "REJECT"
+        result["reasons"] = [
+            f"Requested gas limit {requested} exceeds the recommended "
+            f"{recommended} (estimate {estimated} + {buffer_pct:g}%). "
+            f"Sponsorship reserves gasLimit * maxFeePerGas upfront, so the "
+            f"extra {extra_gas} gas would burn {extra_reserve} wei of quota. "
+            "A sponsored revert would also consume that reservation."
+        ]
+    else:
+        result["reasons"] = [
+            f"Gas limit {requested} is within the recommended {recommended} "
+            f"(estimate {estimated} + {buffer_pct:g}%)."
+        ]
+    return result
+
+
 @dataclass
 class TxOutcome:
     """Result of applying a (mock) transaction to a sponsor snapshot."""
