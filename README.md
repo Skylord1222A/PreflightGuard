@@ -1,6 +1,6 @@
 # Preflight Guard
 
-**Track 2 entry — "Build Gasless on Pharos: Developer Challenge" (7–17 Dec 2026, Pharos Atlantic Testnet, chain 688689)**
+**Track 2 entry — "Build Gasless on Pharos: Developer Challenge" (7–19 Dec 2026, Pharos Atlantic Testnet, chain 688689)**
 
 A pre-broadcast guard, receipt parser and pool monitor for Pharos
 sponsored transactions (type `0x53`). Python stdlib only — no
@@ -76,6 +76,8 @@ rejected request consumes **no** quota.
 - Self-paid call: sender pays, sponsor quota untouched.
 
 ## Dashboard
+
+Live dashboard: https://skylord1222a.github.io/PreflightGuard/
 
 A static, read-only page renders the proof from committed evidence:
 
