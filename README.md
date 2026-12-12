@@ -123,10 +123,10 @@ bytecode present at every configured address.
 | Account | Assigned | Remaining | Granted |
 |---|---|---|---|
 | A | 0.02 | **0.0185** | yes |
-| B | 0.01 | **0.00893046** | yes |
+| B | 0.01 | **0.00839569** | yes |
 | C | 0 | **0** | no |
 
-**Six confirmed transactions:**
+**Seven confirmed transactions:**
 
 - C `payerData` spoof — `0x29cc2bf4a03e84562871a1e26d9b758cfa5bb0b97060a9a4b0a076f2c96ff791`
   (`0x53`, reverted, sponsor declined; C paid 0.00002912 PROS own gas, quota stayed 0)
@@ -139,11 +139,17 @@ bytecode present at every configured address.
   reservation is consumed — expected protocol behaviour)
 - A direct `willPay` call — `0x611457ada990374fff233fc506eb0930b23f436dc72214205ed61585f8ccf8a8`
   (`0x2`, success, self-paid; A paid 0.00002995 PROS, quota untouched)
-- **B clean control, sent by Preflight Guard itself** —
+- B clean control (first live run) —
   `0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6`
   (`0x53`, success, block 34,452,841, gas used 34,266, effective gas
   price 1 gwei; fee payer ChallengeSponsor; B quota
   0.00946523 → 0.00893046, delta 0.00053477 = gasLimit 53,477 × 10 gwei
+  reservation; sender balance delta 0)
+- **B clean control (hard-test rerun, sent by Preflight Guard)** —
+  `0xaad7e656496d04321eb72bf2ae1fef1d896b109f79540cac6fd0e55168f3b6d9`
+  (`0x53`, success, block 34,455,214, gas used 34,266, effective gas
+  price 1 gwei; fee payer ChallengeSponsor; B quota
+  0.00893046 → 0.00839569, delta 0.00053477 = gasLimit 53,477 × 10 gwei
   reservation; sender balance delta 0)
 
 **Live end-to-end run — `python preflight.py verify --live` (12 Dec 2026):**
@@ -158,10 +164,10 @@ bytecode present at every configured address.
    REJECT with estimated vs requested shown and 0.00246523 PROS of
    extra reservation identified. No tx, A/B quota unchanged.
 3. **L3 — B `run(1)` clean path.** APPROVE → sign → broadcast →
-   receipt. The tx above: sponsor-paid, status 1, type `0x53`, gas
-   used 34,266, actual fee 0.000034266 PROS paid by the sponsor, B
-   sender balance delta 0, and quota read back before/after the
-   receipt block with the expected delta.
+   receipt. The latest tx above: sponsor-paid, status 1, type `0x53`,
+   gas used 34,266, actual fee 0.000034266 PROS paid by the sponsor,
+   B sender balance delta 0, and quota 0.00893046 → 0.00839569 read
+   back before/after the receipt block.
 4. **L4 — C zero quota (read-only).** `checkPayment` returns
    `InsufficientBudget` (not Approved), `granted` false, remaining 0;
    no tx, C nonce 2/2.

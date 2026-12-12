@@ -4,7 +4,7 @@
   "challenge": "Build Gasless on Pharos: Developer Challenge",
   "chain_id": 688689,
   "rpc_host": "pharos-atlantic.g.alchemy.com",
-  "block_start": 34452809,
+  "block_start": 34455200,
   "accounts": {
     "A": "0x69de4916f05bc6b550079d2fc656a71c45483d43",
     "B": "0xf69be2ad0957444c4c678abaad7b8a8f64e28100",
@@ -29,8 +29,8 @@
     "B": {
       "account": "0xf69be2ad0957444c4c678abaad7b8a8f64e28100",
       "block_tag": "latest",
-      "remaining_wei": 8930460000000000,
-      "remaining_pros": "0.00893046",
+      "remaining_wei": 8395690000000000,
+      "remaining_pros": "0.00839569",
       "granted": true
     },
     "C": {
@@ -42,7 +42,7 @@
     }
   },
   "tx_hashes": [
-    "0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6"
+    "0xaad7e656496d04321eb72bf2ae1fef1d896b109f79540cac6fd0e55168f3b6d9"
   ],
   "cases": [
     {
@@ -124,14 +124,14 @@
     {
       "case": "L3 B run(1): approved, broadcast, sponsor-paid, quota readback",
       "passed": true,
-      "detail": "Sponsor policy Approved; tx 0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6 in block 34452841, gasUsed 34266, fee 0.000034266 PROS paid by sponsor, quota B 0.00946523 -> 0.00893046 PROS (delta 0.00053477, expected 0.00053477).",
+      "detail": "Sponsor policy Approved; tx 0xaad7e656496d04321eb72bf2ae1fef1d896b109f79540cac6fd0e55168f3b6d9 in block 34455214, gasUsed 34266, fee 0.000034266 PROS paid by sponsor, quota B 0.00893046 -> 0.00839569 PROS (delta 0.00053477, expected 0.00053477).",
       "evidence": {
         "source": "live",
         "decision": "APPROVE",
         "broadcast": true,
-        "tx_hash": "0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6",
+        "tx_hash": "0xaad7e656496d04321eb72bf2ae1fef1d896b109f79540cac6fd0e55168f3b6d9",
         "tx_type": "0x53",
-        "block_number": 34452841,
+        "block_number": 34455214,
         "gas_limit": 53477,
         "gas_used": 34266,
         "max_fee_gwei": 10.0,
@@ -144,20 +144,20 @@
           "decision": "Approved",
           "approved": true,
           "reserve_wei": 534770000000000,
-          "remaining_wei": 9465230000000000
+          "remaining_wei": 8930460000000000
         },
         "quota_before": {
           "account": "0xf69be2ad0957444c4c678abaad7b8a8f64e28100",
           "block_tag": "latest",
-          "remaining_wei": 9465230000000000,
-          "remaining_pros": "0.00946523",
+          "remaining_wei": 8930460000000000,
+          "remaining_pros": "0.00893046",
           "granted": true
         },
         "quota_after": {
           "account": "0xf69be2ad0957444c4c678abaad7b8a8f64e28100",
-          "block_tag": "0x20db569",
-          "remaining_wei": 8930460000000000,
-          "remaining_pros": "0.00893046",
+          "block_tag": "0x20dbeae",
+          "remaining_wei": 8395690000000000,
+          "remaining_pros": "0.00839569",
           "granted": true
         },
         "quota_consumed_wei": 534770000000000,
@@ -191,5 +191,5 @@
       }
     }
   ],
-  "run_at_utc": "2026-12-11T23:51:47.448872+00:00"
+  "run_at_utc": "2026-12-12T00:36:55.606012+00:00"
 }

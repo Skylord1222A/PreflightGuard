@@ -118,7 +118,7 @@ exactly one transaction (the B control). It writes
 |---|---|
 | L1 A `run(0)` | `eth_call` + `eth_estimateGas` revert; REJECT/warn **before signing**; no tx, 0 quota burned, A nonce 4/4 |
 | L2 A gas bloat | estimate 44,564, recommended 53,477 (+20%), requested 300,000 → REJECT before signing; 0.00246523 PROS extra reservation identified; no tx |
-| L3 B `run(1)` | APPROVE → sign → broadcast (`0x6d5d33ce…f21d6`) → sponsor-paid receipt; block 34,452,841, gas used 34,266, fee 0.000034266 PROS; B quota 0.00946523 → 0.00893046 (delta = gasLimit 53,477 × 10 gwei) |
+| L3 B `run(1)` | APPROVE → sign → broadcast (`0xaad7e656…f3b6d9`) → sponsor-paid receipt; block 34,455,214, gas used 34,266, fee 0.000034266 PROS; B quota 0.00893046 → 0.00839569 (delta = gasLimit 53,477 × 10 gwei) |
 | L4 C zero quota | `checkPayment` → `InsufficientBudget`, `granted` false, remaining 0; read-only, no tx, C nonce 2/2 |
 
 A's probes never reach signing, B is never used for probes, and C is

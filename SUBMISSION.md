@@ -12,11 +12,11 @@ Track: **Track 2 — Preflight Guard, Diagnostics, Pool Monitor**
 Registration is complete and the assigned A/B/C accounts were used only
 within the challenge environment. Final ChallengeSponsor
 (`0xfa219F1493D5ee63cEbC266327E40F0A299D431B`) quotas: A **0.0185**,
-B **0.00893046**, C **0** PROS. The final preflight ran on chain 688689 at
+B **0.00839569**, C **0** PROS. The final preflight ran on chain 688689 at
 block 34,451,186 (gas price 1.0 gwei) over an Alchemy Atlantic endpoint;
 every configured contract had bytecode.
 
-**Six confirmed Atlantic transactions** (fee attribution in
+**Seven confirmed Atlantic transactions** (fee attribution in
 `SUBMISSION_PROOF.md` unless noted):
 
 1. C `payerData` spoof — `0x29cc2bf4a03e84562871a1e26d9b758cfa5bb0b97060a9a4b0a076f2c96ff791`
@@ -30,18 +30,24 @@ every configured contract had bytecode.
    protocol behaviour, not a vulnerability)
 5. A direct `willPay` call — `0x611457ada990374fff233fc506eb0930b23f436dc72214205ed61585f8ccf8a8`
    (0x2, success, self-paid; A paid 0.00002995 PROS, quota untouched)
-6. **B clean control sent by Preflight Guard** —
+6. **B clean control sent by Preflight Guard (first live run)** —
    `0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6`
    (0x53, success, block 34,452,841, gas used 34,266, effective gas
    price 1 gwei; fee payer ChallengeSponsor; B quota 0.00946523 →
    0.00893046, delta 0.00053477 = gasLimit 53,477 × 10 gwei; B sender
+   balance delta 0)
+7. **B clean control, hard-test rerun sent by Preflight Guard** —
+   `0xaad7e656496d04321eb72bf2ae1fef1d896b109f79540cac6fd0e55168f3b6d9`
+   (0x53, success, block 34,455,214, gas used 34,266, effective gas
+   price 1 gwei; fee payer ChallengeSponsor; B quota 0.00893046 →
+   0.00839569, delta 0.00053477 = gasLimit 53,477 × 10 gwei; B sender
    balance delta 0)
 
 **`python preflight.py verify --live` is implemented end-to-end** —
 policy check, simulation, gas sizing, 0x53 signing, broadcast, receipt
 parse and quota readback, all in `live_tx.py` (stdlib only; envelope,
 hash and calldata validated byte-for-byte against ethers). The live run
-passed 4/4 and sent exactly one transaction (row 6 above):
+passed 4/4 and sent exactly one transaction (row 7 above):
 
 - **L1** A `run(0)`: `eth_call` and `eth_estimateGas` both revert, so
   the guard REJECTs/warns **before signing** — no tx, 0 quota burned,
