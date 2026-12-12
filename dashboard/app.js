@@ -250,7 +250,7 @@ function renderRerun(rerun) {
   }
   panel.append(row);
 
-  panel.append(el("p", "", 
+  panel.append(el("p", "",
     `The quota cards and table above show the published six-transaction proof snapshot (B = 0.00893046). ` +
     `This later rerun sent one more clean B control, so current on-chain B is ${rerun.finalQuota.B}. ` +
     `Both are kept visible so the published evidence is not rewritten.`
