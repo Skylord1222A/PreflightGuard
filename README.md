@@ -75,6 +75,20 @@ rejected request consumes **no** quota.
 - Rejected before broadcast: nothing is charged.
 - Self-paid call: sender pays, sponsor quota untouched.
 
+## Dashboard
+
+A static, read-only page renders the proof from committed evidence:
+
+```bash
+python dashboard/build_data.py            # regenerate dashboard/data.json
+python -m http.server 8000 --directory dashboard
+# open http://localhost:8000
+```
+
+No RPC, no keys, no transactions. The six-transaction table is the
+published proof snapshot (B = 0.00893046 PROS); the later hard-test
+rerun is shown in its own panel so neither evidence set is overwritten.
+
 ## Mock vs live
 
 **Mock is the default and the complete, runnable path.** The mock
@@ -228,6 +242,7 @@ Full transcripts: `SUBMISSION_PROOF.md`, `evidence/challenge-0*.json`,
 | `verify.py` | Boundary-verification runner (families A, B, C; mock and live) |
 | `tests/` | Unit tests (34) — guard rules, fees, quota, verify, gas bloat, mock labelling |
 | `examples/` | Sponsor snapshot + two receipt examples (all mock) |
+| `dashboard/` | Read-only proof page: `index.html` + CSS/JS, `build_data.py` (evidence → `data.json`) |
 | `evidence/` | Mock and live verify output plus the live Challenge 01/02 transcripts, B control, and boundary summary |
 | `SUBMISSION_PROOF.md` | Live fee-attribution proof with full explorer-linked tx hashes |
 | `reports/` | Raw preflight and challenge run transcripts (Alchemy Atlantic) |

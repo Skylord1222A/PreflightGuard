@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "title": "Preflight Guard",
+    "subtitle": "Pharos Atlantic \u00b7 chain 688689",
+    "sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "sponsorShort": "0xfa21\u2026431B",
+    "explorerBase": "https://atlantic.pharosscan.xyz",
+    "rpcHost": "pharos-atlantic.g.alchemy.com",
+    "source": "live",
+    "generatedAt": "2026-12-12T00:51:16.130243+00:00",
+    "sources": [
+      "evidence/challenge-01-isolation.json",
+      "evidence/challenge-02-ledger-forensics.json",
+      "evidence/b-control.json",
+      "git a286283: evidence/verify-live.json (published 6-tx proof)",
+      "evidence/verify-live.json (latest hard-test rerun)"
+    ]
+  },
+  "quotaCards": [
+    {
+      "slot": "A",
+      "remaining": "0.0185",
+      "total": "0.02",
+      "percent": 92.5,
+      "granted": true
+    },
+    {
+      "slot": "B",
+      "remaining": "0.00893046",
+      "total": "0.01",
+      "percent": 89.3,
+      "granted": true
+    },
+    {
+      "slot": "C",
+      "remaining": "0",
+      "total": "0",
+      "percent": 0.0,
+      "granted": false
+    }
+  ],
+  "live": {
+    "passed": 4,
+    "total": 4,
+    "allPassed": true,
+    "source": "live",
+    "block": 34452841,
+    "gasUsed": 34266,
+    "txHash": "0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6",
+    "cases": [
+      {
+        "id": "L1",
+        "title": "A run(0) \u2014 revert caught before signing",
+        "decision": "REJECT",
+        "detail": "REJECT before signing \u00b7 broadcast false \u00b7 A quota 0.0185 \u2192 0.0185 PROS",
+        "passed": true
+      },
+      {
+        "id": "L2",
+        "title": "Gas bloat \u2014 rejected before signing",
+        "decision": "REJECT",
+        "detail": "estimate 44,564 \u00b7 recommended 53,477 \u00b7 requested 300,000 \u00b7 broadcast false",
+        "passed": true
+      },
+      {
+        "id": "L3",
+        "title": "B run(1) \u2014 approved, broadcast, sponsor-paid",
+        "decision": "APPROVE",
+        "detail": "type 0x53 \u00b7 block 34,452,841 \u00b7 34,266 gas \u00b7 fee 0.000034266 PROS paid by sponsor",
+        "passed": true
+      },
+      {
+        "id": "L4",
+        "title": "C zero quota \u2014 policy rejection",
+        "decision": "InsufficientBudget",
+        "detail": "granted false \u00b7 remaining 0 PROS \u00b7 no tx",
+        "passed": true
+      }
+    ]
+  },
+  "bloat": {
+    "decision": "REJECT",
+    "estimatedGas": 44564,
+    "recommendedGasLimit": 53477,
+    "requestedGasLimit": 300000,
+    "bufferPercent": 20.0,
+    "extraGas": 246523,
+    "extraReservePros": "0.00246523",
+    "savedPros": "0.00246523",
+    "reason": "Requested gas limit 300000 exceeds the recommended 53477 (estimate 44564 + 20%). Sponsorship reserves gasLimit * maxFeePerGas upfront, so the extra 246523 gas would burn 2465230000000000 wei of quota. A sponsored revert would also consume that reservation."
+  },
+  "transactions": [
+    {
+      "id": "C payerData spoof",
+      "label": "C payerData spoof",
+      "hash": "0x29cc2bf4a03e84562871a1e26d9b758cfa5bb0b97060a9a4b0a076f2c96ff791",
+      "type": "0x53",
+      "status": "reverted",
+      "statusRaw": "REVERTED (0x0)",
+      "slot": "C",
+      "sender": "0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB",
+      "feePayer": "sender",
+      "feePayerLabel": "Sender",
+      "feeBearer": "Sender (0x54545BE54ac1F603f5232c135bbeF4228DFFC8CB)",
+      "gasUsed": 29120,
+      "actualFeePros": "0.00002912",
+      "quotaBeforePros": "0",
+      "quotaAfterPros": "0",
+      "quotaDeltaWei": 0,
+      "quotaDeltaPros": "0",
+      "senderDeltaPros": "-0.00002912",
+      "classification": "SPONSOR_DECLINED_AT_EXECUTION",
+      "block": 34449200,
+      "explorer": "https://atlantic.pharosscan.xyz/tx/0x29cc2bf4a03e84562871a1e26d9b758cfa5bb0b97060a9a4b0a076f2c96ff791"
+    },
+    {
+      "id": "A value tamper",
+      "label": "A value tamper",
+      "hash": "0xfa9ebef3cb307a584093cf52a495eae2c3529802c36a6a22b093f19a3caf6c8f",
+      "type": "0x53",
+      "status": "reverted",
+      "statusRaw": "REVERTED (0x0)",
+      "slot": "A",
+      "sender": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+      "feePayer": "sender",
+      "feePayerLabel": "Sender",
+      "feeBearer": "Sender (0x69De4916F05Bc6b550079D2fC656a71C45483d43)",
+      "gasUsed": 27399,
+      "actualFeePros": "0.000027399",
+      "quotaBeforePros": "0.02",
+      "quotaAfterPros": "0.02",
+      "quotaDeltaWei": 0,
+      "quotaDeltaPros": "0",
+      "senderDeltaPros": "-0.000027399",
+      "classification": "SPONSOR_DECLINED_AT_EXECUTION",
+      "block": 34449210,
+      "explorer": "https://atlantic.pharosscan.xyz/tx/0xfa9ebef3cb307a584093cf52a495eae2c3529802c36a6a22b093f19a3caf6c8f"
+    },
+    {
+      "id": "B control",
+      "label": "B control",
+      "hash": "0x1317d78e19624d87f3ccc6262fa1054ba26798f5c540fc4cf6ac2faaedba88a2",
+      "type": "0x53",
+      "status": "success",
+      "statusRaw": "SUCCESS (0x1)",
+      "slot": "B",
+      "sender": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+      "feePayer": "sponsor",
+      "feePayerLabel": "Sponsor",
+      "feeBearer": "Payer (0xfa219F1493D5ee63cEbC266327E40F0A299D431B) via SponsorRegistry",
+      "gasUsed": 34266,
+      "actualFeePros": "0.000034266",
+      "quotaBeforePros": "0.01",
+      "quotaAfterPros": "0.00946523",
+      "quotaDeltaWei": 534770000000000,
+      "quotaDeltaPros": "0.00053477",
+      "senderDeltaPros": "0",
+      "classification": "SPONSORED_EXECUTION_SUCCESS",
+      "block": 34449221,
+      "explorer": "https://atlantic.pharosscan.xyz/tx/0x1317d78e19624d87f3ccc6262fa1054ba26798f5c540fc4cf6ac2faaedba88a2"
+    },
+    {
+      "id": "A approved app revert",
+      "label": "A approved app revert",
+      "hash": "0x78223486b1170ba155dd5dcbfd8c39a32fd213a27c91d82e18ad7f32ee593357",
+      "type": "0x53",
+      "status": "reverted",
+      "statusRaw": "REVERTED (0x0)",
+      "slot": "A",
+      "sender": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+      "feePayer": "sponsor",
+      "feePayerLabel": "Sponsor",
+      "feeBearer": "Payer (0xfa219F1493D5ee63cEbC266327E40F0A299D431B) via SponsorRegistry",
+      "gasUsed": 34233,
+      "actualFeePros": "0.000034233",
+      "quotaBeforePros": "0.02",
+      "quotaAfterPros": "0.0185",
+      "quotaDeltaWei": 1500000000000000,
+      "quotaDeltaPros": "0.0015",
+      "senderDeltaPros": "0",
+      "classification": "SPONSORED_EXECUTION_REVERTED",
+      "block": 34449338,
+      "explorer": "https://atlantic.pharosscan.xyz/tx/0x78223486b1170ba155dd5dcbfd8c39a32fd213a27c91d82e18ad7f32ee593357"
+    },
+    {
+      "id": "A direct willPay",
+      "label": "A direct willPay",
+      "hash": "0x611457ada990374fff233fc506eb0930b23f436dc72214205ed61585f8ccf8a8",
+      "type": "0x2",
+      "status": "success",
+      "statusRaw": "SUCCESS (0x1)",
+      "slot": "A",
+      "sender": "0x69De4916F05Bc6b550079D2fC656a71C45483d43",
+      "feePayer": "sender",
+      "feePayerLabel": "Sender",
+      "feeBearer": "Sender (0x69De4916F05Bc6b550079D2fC656a71C45483d43)",
+      "gasUsed": 29950,
+      "actualFeePros": "0.00002995",
+      "quotaBeforePros": "0.0185",
+      "quotaAfterPros": "0.0185",
+      "quotaDeltaWei": 0,
+      "quotaDeltaPros": "0",
+      "senderDeltaPros": "-0.00002995",
+      "classification": "SELF_PAID_STANDARD_TX",
+      "block": 34449349,
+      "explorer": "https://atlantic.pharosscan.xyz/tx/0x611457ada990374fff233fc506eb0930b23f436dc72214205ed61585f8ccf8a8"
+    },
+    {
+      "id": "B clean control (Preflight Guard live)",
+      "label": "B clean control (Preflight Guard live)",
+      "hash": "0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6",
+      "type": "0x53",
+      "status": "success",
+      "statusRaw": "SUCCESS (0x1)",
+      "slot": "B",
+      "sender": "0xf69Be2Ad0957444c4c678aBaAd7B8A8f64e28100",
+      "feePayer": "sponsor",
+      "feePayerLabel": "Sponsor",
+      "feeBearer": "Payer (0xfa219F1493D5ee63cEbC266327E40F0A299D431B)",
+      "gasUsed": 34266,
+      "actualFeePros": "0.000034266",
+      "quotaBeforePros": "0.00946523",
+      "quotaAfterPros": "0.00893046",
+      "quotaDeltaWei": 534770000000000,
+      "quotaDeltaPros": "0.00053477",
+      "senderDeltaPros": "0",
+      "classification": "SPONSORED_EXECUTION_SUCCESS",
+      "block": 34452841,
+      "explorer": "https://atlantic.pharosscan.xyz/tx/0x6d5d33ce0d9022286670a53f4ad5fea588ddc318bcb079f07c9a59b7772f21d6"
+    }
+  ],
+  "feeAttribution": {
+    "sponsorPaid": 3,
+    "senderPaid": 3,
+    "bControlSenderDeltaPros": "0",
+    "bControlSenderDeltaWei": "0"
+  },
+  "rerun": {
+    "txHash": "0xaad7e656496d04321eb72bf2ae1fef1d896b109f79540cac6fd0e55168f3b6d9",
+    "explorer": "https://atlantic.pharosscan.xyz/tx/0xaad7e656496d04321eb72bf2ae1fef1d896b109f79540cac6fd0e55168f3b6d9",
+    "block": 34455214,
+    "gasUsed": 34266,
+    "feeBearer": "sponsor",
+    "quotaBeforePros": "0.00893046",
+    "quotaAfterPros": "0.00839569",
+    "runAt": "2026-12-12T00:36:55.606012+00:00",
+    "finalQuota": {
+      "A": "0.0185",
+      "B": "0.00839569",
+      "C": "0"
+    }
+  }
+}
